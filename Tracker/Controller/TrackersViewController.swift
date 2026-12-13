@@ -2,14 +2,18 @@ import UIKit
 
 final class TrackersViewController: UIViewController {
 
-    var categories: [TrackerCategory] = []
-    var completedTrackers: Set<TrackerRecord> = []
-    var currentDate: Date = Date()
+    private let trackerStore: TrackerStore
+    private let categoryStore: TrackerCategoryStore
+    private let recordStore: TrackerRecordStore
+
+    private var categories: [TrackerCategory] = []
+    private var completedTrackers: Set<TrackerRecord> = []
+    private var currentDate: Date = Date()
 
     private var visibleTrackers: [Tracker] {
         let weekday = Calendar.current.component(.weekday, from: currentDate)
         return categories.flatMap { $0.trackers }.filter { tracker in
-            tracker.schedule.contains { $0.calendarWeekday == weekday }
+            tracker.schedule.isEmpty || tracker.schedule.contains { $0.calendarWeekday == weekday }
         }
     }
 
@@ -54,13 +58,30 @@ final class TrackersViewController: UIViewController {
         return lbl
     }()
 
+    init(persistence: PersistenceController) {
+        let context = persistence.context
+        self.trackerStore = TrackerStore(context: context)
+        self.categoryStore = TrackerCategoryStore(context: context)
+        self.recordStore = TrackerRecordStore(context: context)
+        super.init(nibName: nil, bundle: nil)
+
+        trackerStore.onChanges = { [weak self] in self?.reloadFromStores() }
+        categoryStore.onChanges = { [weak self] in self?.reloadFromStores() }
+        recordStore.onChanges = { [weak self] in self?.reloadFromStores() }
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
         setupNavBar()
         setupCollection()
         setupConstraints()
-        updateUI()
+        reloadFromStores()
     }
 
     private func setupUI() {
@@ -109,6 +130,16 @@ final class TrackersViewController: UIViewController {
         ])
     }
 
+    private func reloadFromStores() {
+        do {
+            categories = try categoryStore.fetchCategories()
+            completedTrackers = Set(try recordStore.fetchRecords())
+            updateUI()
+        } catch {
+            print("reload error: \(error)")
+        }
+    }
+
     private func updateUI() {
         let isEmpty = visibleTrackers.isEmpty
         stubImage.isHidden = !isEmpty
@@ -127,14 +158,20 @@ final class TrackersViewController: UIViewController {
     private func toggleTracker(_ tracker: Tracker) {
         if currentDate > Date() { return }
 
-        if let index = completedTrackers.firstIndex(where: {
+        let exists = completedTrackers.contains {
             $0.id == tracker.id && Calendar.current.isDate($0.date, inSameDayAs: currentDate)
-        }) {
-            completedTrackers.remove(at: index)
-        } else {
-            completedTrackers.insert(TrackerRecord(date: currentDate, id: tracker.id))
         }
-        collectionView.reloadData()
+
+        do {
+            if exists {
+                try recordStore.removeRecord(trackerId: tracker.id, date: currentDate)
+            } else {
+                let record = TrackerRecord(date: currentDate, id: tracker.id)
+                try recordStore.addRecord(record)
+            }
+        } catch {
+            print("Failed to toggle tracker: \(error)")
+        }
     }
 }
 
@@ -165,15 +202,10 @@ extension TrackersViewController: UICollectionViewDelegate, UICollectionViewData
 
 extension TrackersViewController: TrackerCreationDelegate {
     func didCreateTracker(_ tracker: Tracker) {
-        if let index = categories.firstIndex(where: { $0.header == "Мои трекеры" }) {
-            let category = categories[index]
-            let newCategory = TrackerCategory(header: category.header, trackers: category.trackers + [tracker])
-            var newCategories = categories
-            newCategories[index] = newCategory
-            categories = newCategories
-        } else {
-            categories.append(TrackerCategory(header: "Мои трекеры", trackers: [tracker]))
+        do {
+            try trackerStore.addTracker(tracker, categoryHeader: "Мои трекеры")
+        } catch {
+            print("Failed to save tracker: \(error)")
         }
-        updateUI()
     }
 }

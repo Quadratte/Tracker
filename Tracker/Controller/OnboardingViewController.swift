@@ -2,9 +2,11 @@ import UIKit
 
 final class OnboardingViewController: UIPageViewController {
 
+    private let persistence: PersistenceController
+
     private let pages: [(title: String, imageName: String)] = [
-        ("Отслеживайте только то, что хотите", "ilBackground1"),
-        ("Даже если это не литры воды и йога", "ilBackground2")
+        ("Отслеживайте только то, что хотите", "onboarding1"),
+        ("Даже если это не литры воды и йога", "onboarding2")
     ]
 
     private var currentIndex = 0
@@ -35,6 +37,18 @@ final class OnboardingViewController: UIPageViewController {
         return b
     }()
 
+    init(transitionStyle: UIPageViewController.TransitionStyle,
+         navigationOrientation: UIPageViewController.NavigationOrientation,
+         persistence: PersistenceController) {
+        self.persistence = persistence
+        super.init(transitionStyle: transitionStyle, navigationOrientation: navigationOrientation)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         setupPageViewController()
@@ -50,8 +64,8 @@ final class OnboardingViewController: UIPageViewController {
 
     private func makePage(index: Int) -> UIViewController {
         let vc = UIViewController()
-        vc.view.tag = index
         vc.view.backgroundColor = .white
+        vc.view.tag = index
 
         let imageView = UIImageView(image: UIImage(named: pages[index].imageName))
         imageView.translatesAutoresizingMaskIntoConstraints = false
@@ -77,7 +91,7 @@ final class OnboardingViewController: UIPageViewController {
 
             label.leadingAnchor.constraint(equalTo: vc.view.leadingAnchor, constant: 16),
             label.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor, constant: -16),
-            label.bottomAnchor.constraint(equalTo: vc.view.safeAreaLayoutGuide.bottomAnchor, constant: -270)
+            label.bottomAnchor.constraint(equalTo: vc.view.safeAreaLayoutGuide.bottomAnchor, constant: -160)
         ])
 
         return vc
@@ -109,28 +123,23 @@ final class OnboardingViewController: UIPageViewController {
     }
 
     private func finishOnboarding() {
-        UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
+        UserDefaultsService.shared.hasSeenOnboarding = true
         guard let window = view.window else { return }
-        window.rootViewController = TabBarController()
+        let tabBar = TabBarController(persistence: persistence)
+        window.rootViewController = tabBar
         UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve, animations: nil)
     }
 }
 
 extension OnboardingViewController: UIPageViewControllerDataSource, UIPageViewControllerDelegate {
 
-    func pageViewController(
-        _ pageViewController: UIPageViewController,
-        viewControllerBefore viewController: UIViewController
-    ) -> UIViewController? {
-        let index = currentIndex - 1
+    func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
+        let index = viewController.view.tag - 1
         return index >= 0 ? makePage(index: index) : nil
     }
 
-    func pageViewController(
-        _ pageViewController: UIPageViewController,
-        viewControllerAfter viewController: UIViewController
-    ) -> UIViewController? {
-        let index = currentIndex + 1
+    func pageViewController(_ pageViewController: UIPageViewController, viewControllerAfter viewController: UIViewController) -> UIViewController? {
+        let index = viewController.view.tag + 1
         return index < pages.count ? makePage(index: index) : nil
     }
 
@@ -140,7 +149,8 @@ extension OnboardingViewController: UIPageViewControllerDataSource, UIPageViewCo
         previousViewControllers: [UIViewController],
         transitionCompleted completed: Bool
     ) {
-        guard completed, let current = viewControllers?.first else { return }
+        guard completed,
+              let current = viewControllers?.first else { return }
         let index = current.view.tag
         currentIndex = index
         pageControl.currentPage = index
