@@ -27,6 +27,10 @@
 		108101B9309E565700436586 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 108101B8309E565600436586 /* OnboardingViewController.swift */; };
 		10A6DBC430B199290057FB25 /* EmojiCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A6DBC330B199260057FB25 /* EmojiCell.swift */; };
 		10A6DBC630B199390057FB25 /* ColorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A6DBC530B199370057FB25 /* ColorCell.swift */; };
+		10F3CF9C30D31CDC00513EA6 /* Binding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3CF9B30D31CDA00513EA6 /* Binding.swift */; };
+		10F3CF9E30D31CF400513EA6 /* CategoriesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3CF9D30D31CED00513EA6 /* CategoriesViewModel.swift */; };
+		10F3CFA030D31D0600513EA6 /* CategoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3CF9F30D31D0500513EA6 /* CategoryCell.swift */; };
+		10F3CFA230D31D1400513EA6 /* CategoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3CFA130D31D1300513EA6 /* CategoriesViewController.swift */; };
 		5A307036308E005700CBE747 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A307035308E005700CBE747 /* AppDelegate.swift */; };
 		5A307038308E005700CBE747 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A307037308E005700CBE747 /* SceneDelegate.swift */; };
 		5A30703F308E005900CBE747 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A30703E308E005900CBE747 /* Assets.xcassets */; };
@@ -58,6 +62,10 @@
 		108101B8309E565600436586 /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		10A6DBC330B199260057FB25 /* EmojiCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiCell.swift; sourceTree = "<group>"; };
 		10A6DBC530B199370057FB25 /* ColorCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorCell.swift; sourceTree = "<group>"; };
+		10F3CF9B30D31CDA00513EA6 /* Binding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Binding.swift; sourceTree = "<group>"; };
+		10F3CF9D30D31CED00513EA6 /* CategoriesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesViewModel.swift; sourceTree = "<group>"; };
+		10F3CF9F30D31D0500513EA6 /* CategoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCell.swift; sourceTree = "<group>"; };
+		10F3CFA130D31D1300513EA6 /* CategoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesViewController.swift; sourceTree = "<group>"; };
 		5A307032308E005700CBE747 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A307035308E005700CBE747 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5A307037308E005700CBE747 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -96,6 +104,8 @@
 		1024F4923093C231003CC720 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				10F3CF9D30D31CED00513EA6 /* CategoriesViewModel.swift */,
+				10F3CF9B30D31CDA00513EA6 /* Binding.swift */,
 				1024F4933093C23D003CC720 /* Tracker.swift */,
 			);
 			path = Model;
@@ -125,6 +135,7 @@
 		1080BCD3309D0C82007FEA65 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				10F3CF9F30D31D0500513EA6 /* CategoryCell.swift */,
 				107B397330BF404B00D00BF2 /* SectionHeaderView.swift */,
 				10A6DBC530B199370057FB25 /* ColorCell.swift */,
 				10A6DBC330B199260057FB25 /* EmojiCell.swift */,
@@ -145,6 +156,7 @@
 		1080BCD5309D0CBA007FEA65 /* Controller */ = {
 			isa = PBXGroup;
 			children = (
+				10F3CFA130D31D1300513EA6 /* CategoriesViewController.swift */,
 				108101B8309E565600436586 /* OnboardingViewController.swift */,
 				108101B6309E54F800436586 /* ScheduleViewController.swift */,
 				108101B4309E54D400436586 /* TrackerCreationViewController.swift */,
@@ -264,7 +276,9 @@
 				1024F4943093C23D003CC720 /* Tracker.swift in Sources */,
 				5A307036308E005700CBE747 /* AppDelegate.swift in Sources */,
 				108101B7309E54F900436586 /* ScheduleViewController.swift in Sources */,
+				10F3CF9C30D31CDC00513EA6 /* Binding.swift in Sources */,
 				1019B6AC30CF06CD0069CF2E /* TrackerCategoryCoreData+CoreDataClass.swift in Sources */,
+				10F3CF9E30D31CF400513EA6 /* CategoriesViewModel.swift in Sources */,
 				1019B6AD30CF06CD0069CF2E /* TrackerCategoryCoreData+CoreDataProperties.swift in Sources */,
 				1019B6AE30CF06CD0069CF2E /* TrackerRecordCoreData+CoreDataClass.swift in Sources */,
 				1019B6AF30CF06CD0069CF2E /* TrackerRecordCoreData+CoreDataProperties.swift in Sources */,
@@ -272,8 +286,10 @@
 				5AECEB18308E6EE100F08F0C /* NavigationController.swift in Sources */,
 				5AECEB16308E6BF800F08F0C /* StatisticsViewController.swift in Sources */,
 				10744D20309F25F300ED542C /* UserDefaultsService.swift in Sources */,
+				10F3CFA230D31D1400513EA6 /* CategoriesViewController.swift in Sources */,
 				10A6DBC630B199390057FB25 /* ColorCell.swift in Sources */,
 				107B397430BF405300D00BF2 /* SectionHeaderView.swift in Sources */,
+				10F3CFA030D31D0600513EA6 /* CategoryCell.swift in Sources */,
 				108101B5309E54E000436586 /* TrackerCreationViewController.swift in Sources */,
 				5A307038308E005700CBE747 /* SceneDelegate.swift in Sources */,
 				108101B9309E565700436586 /* OnboardingViewController.swift in Sources */,
