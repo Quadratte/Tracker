@@ -31,6 +31,18 @@ enum Weekday: Int, CaseIterable {
 
     var shortName: String {
         switch self {
+        case .monday: return "Пн"
+        case .tuesday: return "Вт"
+        case .wednesday: return "Ср"
+        case .thursday: return "Чт"
+        case .friday: return "Пт"
+        case .saturday: return "Сб"
+        case .sunday: return "Вс"
+        }
+    }
+
+    var fullName: String {
+        switch self {
         case .monday: return "Понедельник"
         case .tuesday: return "Вторник"
         case .wednesday: return "Среда"
@@ -40,4 +52,14 @@ enum Weekday: Int, CaseIterable {
         case .sunday: return "Воскресенье"
         }
     }
+}
+
+struct TrackerRecord: Hashable {
+    let date: Date
+    let id: UUID
+}
+
+struct TrackerCategory {
+    let header: String
+    let trackers: [Tracker]
 }

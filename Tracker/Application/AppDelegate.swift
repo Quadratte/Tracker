@@ -3,8 +3,10 @@ import UIKit
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
+    let persistenceController = PersistenceController()
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        return true
+        true
     }
 
     // MARK: UISceneSession Lifecycle
@@ -13,5 +15,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>) {
+    }
+
+    func applicationWillTerminate(_ application: UIApplication) {
+        do {
+            try persistenceController.saveContext()
+        } catch {
+            print("Failed to save context on termination: \(error)")
+        }
     }
 }

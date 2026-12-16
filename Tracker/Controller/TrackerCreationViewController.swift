@@ -8,9 +8,17 @@ final class TrackerCreationViewController: UIViewController {
 
     weak var delegate: TrackerCreationDelegate?
 
+    private let emojis: [String] = ["😀", "😻", "🌺", "🐶", "❤️", "😱", "😇", "😡", "🥶", "🤔", "🙌", "🍔", "🥦", "🏓", "🥇", "🎸", "🏝", "😪"]
+    private let colors: [String] = ["Color1", "Color2", "Color3", "Color4", "Color5", "Color6"]
+
+    private var selectedEmoji: String? {
+        didSet { collectionView.reloadData() }
+    }
+    private var selectedColor: String? {
+        didSet { collectionView.reloadData() }
+    }
     private var selectedSchedule: [Weekday] = []
-    private var selectedEmoji: String = "😀"
-    private var selectedColor: String = "Color1"
+    private var isHabit: Bool = true
 
     private let nameTextField: UITextField = {
         let tf = UITextField()
@@ -20,6 +28,7 @@ final class TrackerCreationViewController: UIViewController {
         tf.layer.cornerRadius = 16
         tf.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 0))
         tf.leftViewMode = .always
+        tf.clearButtonMode = .whileEditing
         return tf
     }()
 
@@ -29,7 +38,29 @@ final class TrackerCreationViewController: UIViewController {
         tv.layer.cornerRadius = 16
         tv.isScrollEnabled = false
         tv.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        tv.backgroundColor = .systemGray6
         return tv
+    }()
+
+    private lazy var collectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.minimumInteritemSpacing = 8
+        layout.minimumLineSpacing = 8
+        layout.sectionInset = UIEdgeInsets(top: 8, left: 0, bottom: 8, right: 0)
+
+        let cv = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        cv.translatesAutoresizingMaskIntoConstraints = false
+        cv.backgroundColor = .clear
+        cv.delegate = self
+        cv.dataSource = self
+        cv.register(EmojiCell.self, forCellWithReuseIdentifier: EmojiCell.id)
+        cv.register(ColorCell.self, forCellWithReuseIdentifier: ColorCell.id)
+        cv.register(
+            SectionHeaderView.self,
+            forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
+            withReuseIdentifier: SectionHeaderView.id
+        )
+        return cv
     }()
 
     private let cancelButton: UIButton = {
@@ -64,16 +95,16 @@ final class TrackerCreationViewController: UIViewController {
         setupKeyboardDismiss()
         tableView.dataSource = self
         tableView.delegate = self
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
     }
 
     private func setupNavBar() {
-        navigationItem.title = "Новая привычка"
+        navigationItem.title = isHabit ? "Новая привычка" : "Новое нерегулярное событие"
     }
 
     private func setupUI() {
         view.addSubview(nameTextField)
         view.addSubview(tableView)
+        view.addSubview(collectionView)
         view.addSubview(cancelButton)
         view.addSubview(createButton)
     }
@@ -89,6 +120,11 @@ final class TrackerCreationViewController: UIViewController {
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             tableView.heightAnchor.constraint(equalToConstant: 150),
+
+            collectionView.topAnchor.constraint(equalTo: tableView.bottomAnchor, constant: 24),
+            collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            collectionView.bottomAnchor.constraint(equalTo: cancelButton.topAnchor, constant: -24),
 
             cancelButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             cancelButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16),
@@ -118,8 +154,8 @@ final class TrackerCreationViewController: UIViewController {
 
     private func updateCreateButtonState() {
         let hasName = !(nameTextField.text?.isEmpty ?? true)
-        createButton.isEnabled = hasName
-        createButton.backgroundColor = hasName ? .ypBlack : .ypGray
+        createButton.isEnabled = hasName && selectedEmoji != nil && selectedColor != nil
+        createButton.backgroundColor = createButton.isEnabled ? .ypBlack : .systemGray
     }
 
     private func openSchedule() {
@@ -131,12 +167,13 @@ final class TrackerCreationViewController: UIViewController {
     }
 
     private func createTracker() {
-        guard let name = nameTextField.text, !name.isEmpty else { return }
+        guard let name = nameTextField.text, !name.isEmpty,
+              let emoji = selectedEmoji, let color = selectedColor else { return }
         let tracker = Tracker(
             id: UUID(),
             name: name,
-            colorName: selectedColor,
-            emoji: selectedEmoji,
+            colorName: color,
+            emoji: emoji,
             schedule: selectedSchedule
         )
         delegate?.didCreateTracker(tracker)
@@ -158,12 +195,12 @@ final class TrackerCreationViewController: UIViewController {
 extension TrackerCreationViewController: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 2
+        return isHabit ? 2 : 1
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
-        cell.backgroundColor = .systemGray6
+        let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundColor = .clear
         cell.accessoryType = .disclosureIndicator
         cell.selectionStyle = .none
 
@@ -171,8 +208,12 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
             cell.textLabel?.text = "Категория"
         } else {
             cell.textLabel?.text = "Расписание"
+            if !selectedSchedule.isEmpty {
+                cell.detailTextLabel?.text = selectedSchedule.map { $0.shortName }.joined(separator: ", ")
+                cell.detailTextLabel?.textColor = .systemGray
+                cell.detailTextLabel?.font = .systemFont(ofSize: 14)
+            }
         }
-
         return cell
     }
 
@@ -180,7 +221,13 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
         tableView.deselectRow(at: indexPath, animated: true)
 
         if indexPath.row == 0 {
-            print("Category tapped")
+            let alert = UIAlertController(
+                title: "Скоро",
+                message: "Категории появятся в следующем спринте",
+                preferredStyle: .alert
+            )
+            alert.addAction(UIAlertAction(title: "Ок", style: .default))
+            present(alert, animated: true)
         } else {
             openSchedule()
         }
@@ -191,12 +238,76 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
     }
 }
 
+// MARK: - UICollectionViewDataSource & UICollectionViewDelegateFlowLayout
+extension TrackerCreationViewController: UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+
+    func numberOfSections(in collectionView: UICollectionView) -> Int {
+        return 2
+    }
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return section == 0 ? emojis.count : colors.count
+    }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        if indexPath.section == 0 {
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: EmojiCell.id, for: indexPath) as? EmojiCell else {
+                return UICollectionViewCell()
+            }
+            let emoji = emojis[indexPath.item]
+            cell.configure(emoji: emoji, isSelected: emoji == selectedEmoji)
+            return cell
+        } else {
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ColorCell.id, for: indexPath) as? ColorCell else {
+                return UICollectionViewCell()
+            }
+            let colorName = colors[indexPath.item]
+            cell.configure(color: UIColor(named: colorName) ?? .systemBlue, isSelected: colorName == selectedColor)
+            return cell
+        }
+    }
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        if indexPath.section == 0 {
+            selectedEmoji = emojis[indexPath.item]
+        } else {
+            selectedColor = colors[indexPath.item]
+        }
+        updateCreateButtonState()
+    }
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let width = (collectionView.bounds.width - 8 * 5) / 6
+        return CGSize(width: width, height: width)
+    }
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
+        return CGSize(width: collectionView.bounds.width, height: 24)
+    }
+
+    func collectionView(
+        _ collectionView: UICollectionView,
+        viewForSupplementaryElementOfKind kind: String,
+        at indexPath: IndexPath
+    ) -> UICollectionReusableView {
+        guard kind == UICollectionView.elementKindSectionHeader,
+              let header = collectionView.dequeueReusableSupplementaryView(
+                  ofKind: kind,
+                  withReuseIdentifier: SectionHeaderView.id,
+                  for: indexPath
+              ) as? SectionHeaderView else {
+            return UICollectionReusableView()
+        }
+        header.configure(title: indexPath.section == 0 ? "Emoji" : "Цвет")
+        return header
+    }
+}
+
+// MARK: - ScheduleViewControllerDelegate
 extension TrackerCreationViewController: ScheduleViewControllerDelegate {
     func didSelectSchedule(_ days: [Weekday]) {
         selectedSchedule = days
-        let indexPath = IndexPath(row: 1, section: 0)
-        if let cell = tableView.cellForRow(at: indexPath) {
-            cell.detailTextLabel?.text = days.map { $0.shortName }.joined(separator: ", ")
-        }
+        tableView.reloadData()
+        updateCreateButtonState()
     }
 }

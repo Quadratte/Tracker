@@ -73,7 +73,7 @@ extension ScheduleViewController: UITableViewDataSource, UITableViewDelegate {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
         let day = Weekday.allCases[indexPath.row]
         cell.backgroundColor = .ypBackground
-        cell.textLabel?.text = day.shortName
+        cell.textLabel?.text = day.fullName
         cell.selectionStyle = .none
 
         let toggle = UISwitch()

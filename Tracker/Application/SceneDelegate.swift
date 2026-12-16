@@ -6,15 +6,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+
+        let persistence = appDelegate.persistenceController
 
         window = UIWindow(windowScene: windowScene)
 
         if UserDefaultsService.shared.hasSeenOnboarding {
-            window?.rootViewController = TabBarController()
+            window?.rootViewController = TabBarController(persistence: persistence)
         } else {
             window?.rootViewController = OnboardingViewController(
                 transitionStyle: .scroll,
-                navigationOrientation: .horizontal
+                navigationOrientation: .horizontal,
+                persistence: persistence
             )
         }
 
