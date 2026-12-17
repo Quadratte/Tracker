@@ -149,7 +149,7 @@ final class TrackersViewController: UIViewController {
     }
 
     private func addTracker() {
-        let vc = TrackerCreationViewController()
+        let vc = TrackerCreationViewController(categoryStore: categoryStore)
         vc.delegate = self
         let nav = UINavigationController(rootViewController: vc)
         present(nav, animated: true)
@@ -201,9 +201,9 @@ extension TrackersViewController: UICollectionViewDelegate, UICollectionViewData
 }
 
 extension TrackersViewController: TrackerCreationDelegate {
-    func didCreateTracker(_ tracker: Tracker) {
+    func didCreateTracker(_ tracker: Tracker, categoryHeader: String) {
         do {
-            try trackerStore.addTracker(tracker, categoryHeader: "Мои трекеры")
+            try trackerStore.addTracker(tracker, categoryHeader: categoryHeader)
         } catch {
             print("Failed to save tracker: \(error)")
         }

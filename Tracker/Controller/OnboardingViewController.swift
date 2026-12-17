@@ -5,8 +5,8 @@ final class OnboardingViewController: UIPageViewController {
     private let persistence: PersistenceController
 
     private let pages: [(title: String, imageName: String)] = [
-        ("Отслеживайте только то, что хотите", "onboarding1"),
-        ("Даже если это не литры воды и йога", "onboarding2")
+        ("Отслеживайте только то, что хотите", "ilBackground1"),
+        ("Даже если это не литры воды и йога", "ilBackground2")
     ]
 
     private var currentIndex = 0
@@ -135,12 +135,14 @@ extension OnboardingViewController: UIPageViewControllerDataSource, UIPageViewCo
 
     func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
         let index = viewController.view.tag - 1
-        return index >= 0 ? makePage(index: index) : nil
+        let newIndex = index < 0 ? pages.count - 1 : index
+        return makePage(index: newIndex)
     }
 
     func pageViewController(_ pageViewController: UIPageViewController, viewControllerAfter viewController: UIViewController) -> UIViewController? {
         let index = viewController.view.tag + 1
-        return index < pages.count ? makePage(index: index) : nil
+        let newIndex = index >= pages.count ? 0 : index
+        return makePage(index: newIndex)
     }
 
     func pageViewController(

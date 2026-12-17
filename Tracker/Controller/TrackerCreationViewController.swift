@@ -1,12 +1,14 @@
 import UIKit
 
 protocol TrackerCreationDelegate: AnyObject {
-    func didCreateTracker(_ tracker: Tracker)
+    func didCreateTracker(_ tracker: Tracker, categoryHeader: String)
 }
 
 final class TrackerCreationViewController: UIViewController {
 
     weak var delegate: TrackerCreationDelegate?
+
+    private let categoryStore: TrackerCategoryStore
 
     private let emojis: [String] = ["😀", "😻", "🌺", "🐶", "❤️", "😱", "😇", "😡", "🥶", "🤔", "🙌", "🍔", "🥦", "🏓", "🥇", "🎸", "🏝", "😪"]
     private let colors: [String] = ["Color1", "Color2", "Color3", "Color4", "Color5", "Color6"]
@@ -18,7 +20,7 @@ final class TrackerCreationViewController: UIViewController {
         didSet { collectionView.reloadData() }
     }
     private var selectedSchedule: [Weekday] = []
-    private var isHabit: Bool = true
+    private var selectedCategory: String?
 
     private let nameTextField: UITextField = {
         let tf = UITextField()
@@ -85,6 +87,16 @@ final class TrackerCreationViewController: UIViewController {
         return b
     }()
 
+    init(categoryStore: TrackerCategoryStore) {
+        self.categoryStore = categoryStore
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
@@ -98,7 +110,7 @@ final class TrackerCreationViewController: UIViewController {
     }
 
     private func setupNavBar() {
-        navigationItem.title = isHabit ? "Новая привычка" : "Новое нерегулярное событие"
+        navigationItem.title = "Новая привычка"
     }
 
     private func setupUI() {
@@ -166,6 +178,13 @@ final class TrackerCreationViewController: UIViewController {
         present(nav, animated: true)
     }
 
+    private func openCategories() {
+        let vc = CategoriesViewController(store: categoryStore)
+        vc.delegate = self
+        let nav = UINavigationController(rootViewController: vc)
+        present(nav, animated: true)
+    }
+
     private func createTracker() {
         guard let name = nameTextField.text, !name.isEmpty,
               let emoji = selectedEmoji, let color = selectedColor else { return }
@@ -176,7 +195,7 @@ final class TrackerCreationViewController: UIViewController {
             emoji: emoji,
             schedule: selectedSchedule
         )
-        delegate?.didCreateTracker(tracker)
+        delegate?.didCreateTracker(tracker, categoryHeader: selectedCategory ?? "Мои трекеры")
         dismiss(animated: true)
     }
 
@@ -195,7 +214,7 @@ final class TrackerCreationViewController: UIViewController {
 extension TrackerCreationViewController: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return isHabit ? 2 : 1
+        return 2
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -206,6 +225,11 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
 
         if indexPath.row == 0 {
             cell.textLabel?.text = "Категория"
+            if let selectedCategory {
+                cell.detailTextLabel?.text = selectedCategory
+                cell.detailTextLabel?.textColor = .systemGray
+                cell.detailTextLabel?.font = .systemFont(ofSize: 14)
+            }
         } else {
             cell.textLabel?.text = "Расписание"
             if !selectedSchedule.isEmpty {
@@ -221,13 +245,7 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
         tableView.deselectRow(at: indexPath, animated: true)
 
         if indexPath.row == 0 {
-            let alert = UIAlertController(
-                title: "Скоро",
-                message: "Категории появятся в следующем спринте",
-                preferredStyle: .alert
-            )
-            alert.addAction(UIAlertAction(title: "Ок", style: .default))
-            present(alert, animated: true)
+            openCategories()
         } else {
             openSchedule()
         }
@@ -309,5 +327,13 @@ extension TrackerCreationViewController: ScheduleViewControllerDelegate {
         selectedSchedule = days
         tableView.reloadData()
         updateCreateButtonState()
+    }
+}
+
+// MARK: - CategoriesViewControllerDelegate
+extension TrackerCreationViewController: CategoriesViewControllerDelegate {
+    func didSelectCategory(_ header: String) {
+        selectedCategory = header
+        tableView.reloadData()
     }
 }
