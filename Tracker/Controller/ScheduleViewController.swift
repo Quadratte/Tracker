@@ -21,7 +21,7 @@ final class ScheduleViewController: UIViewController {
         let b = UIButton(type: .system)
         b.translatesAutoresizingMaskIntoConstraints = false
         b.setTitle("Готово", for: .normal)
-        b.setTitleColor(.white, for: .normal)
+        b.setTitleColor(.ypWhite, for: .normal)
         b.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
         b.backgroundColor = .ypBlack
         b.layer.cornerRadius = 16
@@ -30,7 +30,7 @@ final class ScheduleViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .ypWhite
         navigationItem.title = "Расписание"
         setupUI()
         setupConstraints()

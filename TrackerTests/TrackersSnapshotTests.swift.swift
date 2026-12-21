@@ -9,12 +9,6 @@ final class TrackersSnapshotTests: XCTestCase {
         UserDefaultsService.shared.hasSeenOnboarding = true
     }
 
-    override func invokeTest() {
-        withSnapshotTesting(record: .all) {
-            super.invokeTest()
-        }
-    }
-
     func testTrackersLight() {
         let persistence = PersistenceController()
         let trackerVC = TrackersViewController(persistence: persistence)
@@ -26,6 +20,27 @@ final class TrackersSnapshotTests: XCTestCase {
             of: tabBar,
             as: .image(on: .iPhone13),
             named: "trackers_light"
+        )
+    }
+
+    func testTrackersDark() {
+        let persistence = PersistenceController(inMemory: true)
+        let trackerVC = TrackersViewController(persistence: persistence)
+        let nav = UINavigationController(rootViewController: trackerVC)
+        let tabBar = TabBarController(persistence: persistence)
+        tabBar.setViewControllers([nav], animated: false)
+
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = tabBar
+        window.makeKeyAndVisible()
+
+        assertSnapshot(
+            of: tabBar,
+            as: .image(
+                on: .iPhone13,
+                traits: .init(userInterfaceStyle: .dark)
+            ),
+            named: "trackers_dark"
         )
     }
 }

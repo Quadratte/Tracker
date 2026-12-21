@@ -8,6 +8,6 @@ final class StatisticsViewController: UIViewController {
     }
 
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .ypWhite
     }
 }

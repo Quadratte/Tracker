@@ -37,7 +37,7 @@ final class TrackerCell: UICollectionViewCell {
         let l = UILabel()
         l.translatesAutoresizingMaskIntoConstraints = false
         l.font = .systemFont(ofSize: 12)
-        l.textColor = .black
+        l.textColor = .ypBlack
         return l
     }()
 
@@ -109,7 +109,7 @@ final class TrackerCell: UICollectionViewCell {
         emojiLabel.text = tracker.emoji
         nameLabel.text = tracker.name
         countLabel.text = daysText(count)
-        cardView.backgroundColor = UIColor(named: tracker.colorName) ?? .systemBlue
+        cardView.backgroundColor = UIColor(named: tracker.colorName) ?? .ypBlue
         plusButton.backgroundColor = cardView.backgroundColor
 
         let imageName = isCompleted ? "checkmark" : "plus"

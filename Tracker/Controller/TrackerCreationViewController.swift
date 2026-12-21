@@ -25,8 +25,11 @@ final class TrackerCreationViewController: UIViewController {
     private let nameTextField: UITextField = {
         let tf = UITextField()
         tf.translatesAutoresizingMaskIntoConstraints = false
-        tf.placeholder = "Введите название трекера"
-        tf.backgroundColor = .systemGray6
+        tf.attributedPlaceholder = NSAttributedString(
+            string: "Введите название трекера",
+            attributes: [.foregroundColor: UIColor.ypBlack]
+        )
+        tf.backgroundColor = .ypBackground
         tf.layer.cornerRadius = 16
         tf.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 0))
         tf.leftViewMode = .always
@@ -40,7 +43,7 @@ final class TrackerCreationViewController: UIViewController {
         tv.layer.cornerRadius = 16
         tv.isScrollEnabled = false
         tv.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
-        tv.backgroundColor = .systemGray6
+        tv.backgroundColor = .ypBackground
         return tv
     }()
 
@@ -80,8 +83,8 @@ final class TrackerCreationViewController: UIViewController {
         let b = UIButton(type: .system)
         b.translatesAutoresizingMaskIntoConstraints = false
         b.setTitle("Создать", for: .normal)
-        b.setTitleColor(.white, for: .normal)
-        b.backgroundColor = .systemGray
+        b.setTitleColor(.ypBlack, for: .normal)
+        b.backgroundColor = .ypGray
         b.layer.cornerRadius = 16
         b.isEnabled = false
         return b
@@ -99,7 +102,7 @@ final class TrackerCreationViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = .ypWhite
         setupNavBar()
         setupUI()
         setupConstraints()
@@ -167,7 +170,7 @@ final class TrackerCreationViewController: UIViewController {
     private func updateCreateButtonState() {
         let hasName = !(nameTextField.text?.isEmpty ?? true)
         createButton.isEnabled = hasName && selectedEmoji != nil && selectedColor != nil
-        createButton.backgroundColor = createButton.isEnabled ? .ypBlack : .systemGray
+        createButton.backgroundColor = createButton.isEnabled ? .ypBlack : .ypGray
     }
 
     private func openSchedule() {
@@ -210,7 +213,6 @@ final class TrackerCreationViewController: UIViewController {
     }
 }
 
-// MARK: - UITableViewDataSource & UITableViewDelegate
 extension TrackerCreationViewController: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -238,6 +240,7 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
                 cell.detailTextLabel?.font = .systemFont(ofSize: 14)
             }
         }
+
         return cell
     }
 
@@ -256,7 +259,6 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
     }
 }
 
-// MARK: - UICollectionViewDataSource & UICollectionViewDelegateFlowLayout
 extension TrackerCreationViewController: UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
 
     func numberOfSections(in collectionView: UICollectionView) -> Int {
@@ -280,7 +282,7 @@ extension TrackerCreationViewController: UICollectionViewDataSource, UICollectio
                 return UICollectionViewCell()
             }
             let colorName = colors[indexPath.item]
-            cell.configure(color: UIColor(named: colorName) ?? .systemBlue, isSelected: colorName == selectedColor)
+            cell.configure(color: UIColor(named: colorName) ?? .ypBlue, isSelected: colorName == selectedColor)
             return cell
         }
     }
@@ -310,9 +312,9 @@ extension TrackerCreationViewController: UICollectionViewDataSource, UICollectio
     ) -> UICollectionReusableView {
         guard kind == UICollectionView.elementKindSectionHeader,
               let header = collectionView.dequeueReusableSupplementaryView(
-                  ofKind: kind,
-                  withReuseIdentifier: SectionHeaderView.id,
-                  for: indexPath
+                ofKind: kind,
+                withReuseIdentifier: SectionHeaderView.id,
+                for: indexPath
               ) as? SectionHeaderView else {
             return UICollectionReusableView()
         }
@@ -321,7 +323,6 @@ extension TrackerCreationViewController: UICollectionViewDataSource, UICollectio
     }
 }
 
-// MARK: - ScheduleViewControllerDelegate
 extension TrackerCreationViewController: ScheduleViewControllerDelegate {
     func didSelectSchedule(_ days: [Weekday]) {
         selectedSchedule = days
@@ -330,7 +331,6 @@ extension TrackerCreationViewController: ScheduleViewControllerDelegate {
     }
 }
 
-// MARK: - CategoriesViewControllerDelegate
 extension TrackerCreationViewController: CategoriesViewControllerDelegate {
     func didSelectCategory(_ header: String) {
         selectedCategory = header

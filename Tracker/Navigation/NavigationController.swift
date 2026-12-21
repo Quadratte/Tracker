@@ -8,11 +8,11 @@ final class NavigationController: UINavigationController {
     
     private func setupNavBar() {
         let appearance = UINavigationBarAppearance()
-        appearance.backgroundColor = .white
-        
+        appearance.backgroundColor = .ypWhite
+
         navigationBar.standardAppearance = appearance
         navigationBar.compactAppearance = appearance
         navigationBar.scrollEdgeAppearance = appearance
-        navigationBar.tintColor = .black
+        navigationBar.tintColor = .ypBlack
     }
 }

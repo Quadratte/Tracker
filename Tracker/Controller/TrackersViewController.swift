@@ -84,8 +84,18 @@ final class TrackersViewController: UIViewController {
         reloadFromStores()
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        AnalyticsService.shared.sendOpen(screen: .main)
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        AnalyticsService.shared.sendClose(screen: .main)
+    }
+
     private func setupUI() {
-        view.backgroundColor = .white
+        view.backgroundColor = .ypWhite
         view.addSubview(collectionView)
         view.addSubview(stubImage)
         view.addSubview(stubLabel)
@@ -105,6 +115,7 @@ final class TrackersViewController: UIViewController {
         let leftButton = UIBarButtonItem(
             image: UIImage(systemName: "plus"),
             primaryAction: UIAction { [weak self] _ in
+                AnalyticsService.shared.sendClick(screen: .main, item: .addTrack)
                 self?.addTracker()
             })
         navigationItem.leftBarButtonItem = leftButton
@@ -194,6 +205,7 @@ extension TrackersViewController: UICollectionViewDelegate, UICollectionViewData
 
         cell.configure(with: tracker, isCompleted: isCompleted, count: count)
         cell.onPlusTapped = { [weak self] in
+            AnalyticsService.shared.sendClick(screen: .main, item: .track)
             self?.toggleTracker(tracker)
         }
         return cell
