@@ -37,6 +37,12 @@
 		10F3CF9E30D31CF400513EA6 /* CategoriesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3CF9D30D31CED00513EA6 /* CategoriesViewModel.swift */; };
 		10F3CFA030D31D0600513EA6 /* CategoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3CF9F30D31D0500513EA6 /* CategoryCell.swift */; };
 		10F3CFA230D31D1400513EA6 /* CategoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3CFA130D31D1300513EA6 /* CategoriesViewController.swift */; };
+		10F3EF5930DAF5A600CA81D8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 10F3EF5830DAF5A600CA81D8 /* Localizable.xcstrings */; };
+		10F3EF5B30DAFB1400CA81D8 /* FiltersStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3EF5A30DAFB0100CA81D8 /* FiltersStorage.swift */; };
+		10F3EF5D30DAFB4A00CA81D8 /* FiltersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3EF5C30DAFB4900CA81D8 /* FiltersViewModel.swift */; };
+		10F3EF5F30DAFB5800CA81D8 /* FiltersCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3EF5E30DAFB5700CA81D8 /* FiltersCell.swift */; };
+		10F3EF6130DAFB6700CA81D8 /* FiltersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3EF6030DAFB6600CA81D8 /* FiltersViewController.swift */; };
+		10F3EF6330DAFBF100CA81D8 /* TrackerFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F3EF6230DAFBF000CA81D8 /* TrackerFilter.swift */; };
 		5A307036308E005700CBE747 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A307035308E005700CBE747 /* AppDelegate.swift */; };
 		5A307038308E005700CBE747 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A307037308E005700CBE747 /* SceneDelegate.swift */; };
 		5A30703F308E005900CBE747 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A30703E308E005900CBE747 /* Assets.xcassets */; };
@@ -73,6 +79,7 @@
 		1019B6B030CF07560069CF2E /* TrackerCoreData+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrackerCoreData+CoreDataClass.swift"; sourceTree = "<group>"; };
 		1019B6B130CF07560069CF2E /* TrackerCoreData+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrackerCoreData+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		1024F4933093C23D003CC720 /* Tracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracker.swift; sourceTree = "<group>"; };
+		102516C730DAF3E90050EA11 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
 		10430F7030CB3590003935CD /* Tracker.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Tracker.xcdatamodel; sourceTree = "<group>"; };
 		10430F7230CB545D003935CD /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
 		10744D1F309F25EE00ED542C /* UserDefaultsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsService.swift; sourceTree = "<group>"; };
@@ -86,6 +93,12 @@
 		10F3CF9D30D31CED00513EA6 /* CategoriesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesViewModel.swift; sourceTree = "<group>"; };
 		10F3CF9F30D31D0500513EA6 /* CategoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCell.swift; sourceTree = "<group>"; };
 		10F3CFA130D31D1300513EA6 /* CategoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesViewController.swift; sourceTree = "<group>"; };
+		10F3EF5830DAF5A600CA81D8 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		10F3EF5A30DAFB0100CA81D8 /* FiltersStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersStorage.swift; sourceTree = "<group>"; };
+		10F3EF5C30DAFB4900CA81D8 /* FiltersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersViewModel.swift; sourceTree = "<group>"; };
+		10F3EF5E30DAFB5700CA81D8 /* FiltersCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersCell.swift; sourceTree = "<group>"; };
+		10F3EF6030DAFB6600CA81D8 /* FiltersViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiltersViewController.swift; sourceTree = "<group>"; };
+		10F3EF6230DAFBF000CA81D8 /* TrackerFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerFilter.swift; sourceTree = "<group>"; };
 		5A307032308E005700CBE747 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A307035308E005700CBE747 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5A307037308E005700CBE747 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -158,6 +171,9 @@
 		10744D1E309F25DB00ED542C /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				10F3EF6230DAFBF000CA81D8 /* TrackerFilter.swift */,
+				10F3EF5C30DAFB4900CA81D8 /* FiltersViewModel.swift */,
+				10F3EF5A30DAFB0100CA81D8 /* FiltersStorage.swift */,
 				1005A69930D9D26A006B87CD /* AnalyticsService.swift */,
 				1019B6A630CEC5F70069CF2E /* TrackerRecordStore.swift */,
 				1019B6A230CEC3DE0069CF2E /* TrackerCategoryStore.swift */,
@@ -180,6 +196,7 @@
 		1080BCD3309D0C82007FEA65 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				10F3EF5E30DAFB5700CA81D8 /* FiltersCell.swift */,
 				10F3CF9F30D31D0500513EA6 /* CategoryCell.swift */,
 				107B397330BF404B00D00BF2 /* SectionHeaderView.swift */,
 				10A6DBC530B199370057FB25 /* ColorCell.swift */,
@@ -201,6 +218,7 @@
 		1080BCD5309D0CBA007FEA65 /* Controller */ = {
 			isa = PBXGroup;
 			children = (
+				10F3EF6030DAFB6600CA81D8 /* FiltersViewController.swift */,
 				10F3CFA130D31D1300513EA6 /* CategoriesViewController.swift */,
 				108101B8309E565600436586 /* OnboardingViewController.swift */,
 				108101B6309E54F800436586 /* ScheduleViewController.swift */,
@@ -214,6 +232,7 @@
 		1080BCD6309D0CE5007FEA65 /* Supporting */ = {
 			isa = PBXGroup;
 			children = (
+				10F3EF5830DAF5A600CA81D8 /* Localizable.xcstrings */,
 				5A307040308E005900CBE747 /* LaunchScreen.storyboard */,
 				5A30703E308E005900CBE747 /* Assets.xcassets */,
 				5A307043308E005900CBE747 /* Info.plist */,
@@ -318,11 +337,12 @@
 				};
 			};
 			buildConfigurationList = 5A30702D308E005700CBE747 /* Build configuration list for PBXProject "Tracker" */;
-			developmentRegion = en;
+			developmentRegion = ru;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				ru,
+				en,
 			);
 			mainGroup = 5A307029308E005700CBE747;
 			packageReferences = (
@@ -352,6 +372,7 @@
 			files = (
 				5A307042308E005900CBE747 /* LaunchScreen.storyboard in Resources */,
 				5A30703F308E005900CBE747 /* Assets.xcassets in Resources */,
+				10F3EF5930DAF5A600CA81D8 /* Localizable.xcstrings in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -376,8 +397,10 @@
 				10F3CF9E30D31CF400513EA6 /* CategoriesViewModel.swift in Sources */,
 				1005A69A30D9D26A006B87CD /* AnalyticsService.swift in Sources */,
 				1019B6AD30CF06CD0069CF2E /* TrackerCategoryCoreData+CoreDataProperties.swift in Sources */,
+				10F3EF6130DAFB6700CA81D8 /* FiltersViewController.swift in Sources */,
 				1019B6AE30CF06CD0069CF2E /* TrackerRecordCoreData+CoreDataClass.swift in Sources */,
 				1019B6AF30CF06CD0069CF2E /* TrackerRecordCoreData+CoreDataProperties.swift in Sources */,
+				10F3EF6330DAFBF100CA81D8 /* TrackerFilter.swift in Sources */,
 				1007BE4030913A5D006A9F3C /* TrackerCell.swift in Sources */,
 				5AECEB18308E6EE100F08F0C /* NavigationController.swift in Sources */,
 				5AECEB16308E6BF800F08F0C /* StatisticsViewController.swift in Sources */,
@@ -392,10 +415,13 @@
 				1019B6A130CEC3CE0069CF2E /* TrackerStore.swift in Sources */,
 				10430F7330CB545F003935CD /* PersistenceController.swift in Sources */,
 				10A6DBC430B199290057FB25 /* EmojiCell.swift in Sources */,
+				10F3EF5D30DAFB4A00CA81D8 /* FiltersViewModel.swift in Sources */,
 				1019B6B530CF0B3C0069CF2E /* Tracker.xcdatamodeld in Sources */,
 				5AECEB12308E6B6400F08F0C /* TabBarController.swift in Sources */,
 				1019B6B230CF07560069CF2E /* TrackerCoreData+CoreDataClass.swift in Sources */,
 				1019B6B330CF07560069CF2E /* TrackerCoreData+CoreDataProperties.swift in Sources */,
+				10F3EF5B30DAFB1400CA81D8 /* FiltersStorage.swift in Sources */,
+				10F3EF5F30DAFB5800CA81D8 /* FiltersCell.swift in Sources */,
 				1019B6A730CEC5FD0069CF2E /* TrackerRecordStore.swift in Sources */,
 				1019B6A330CEC3E30069CF2E /* TrackerCategoryStore.swift in Sources */,
 			);
@@ -415,6 +441,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				5A307041308E005900CBE747 /* Base */,
+				102516C730DAF3E90050EA11 /* ru */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
@@ -485,6 +512,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -539,6 +567,7 @@
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -547,6 +576,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -594,6 +624,7 @@
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};

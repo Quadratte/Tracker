@@ -2,6 +2,7 @@ import UIKit
 
 protocol TrackerCreationDelegate: AnyObject {
     func didCreateTracker(_ tracker: Tracker, categoryHeader: String)
+    func didUpdateTracker(_ tracker: Tracker, categoryHeader: String)
 }
 
 final class TrackerCreationViewController: UIViewController {
@@ -9,6 +10,7 @@ final class TrackerCreationViewController: UIViewController {
     weak var delegate: TrackerCreationDelegate?
 
     private let categoryStore: TrackerCategoryStore
+    private let trackerToEdit: Tracker?
 
     private let emojis: [String] = ["😀", "😻", "🌺", "🐶", "❤️", "😱", "😇", "😡", "🥶", "🤔", "🙌", "🍔", "🥦", "🏓", "🥇", "🎸", "🏝", "😪"]
     private let colors: [String] = ["Color1", "Color2", "Color3", "Color4", "Color5", "Color6"]
@@ -26,7 +28,7 @@ final class TrackerCreationViewController: UIViewController {
         let tf = UITextField()
         tf.translatesAutoresizingMaskIntoConstraints = false
         tf.attributedPlaceholder = NSAttributedString(
-            string: "Введите название трекера",
+            string: NSLocalizedString("tracker.name.placeholder", comment: ""),
             attributes: [.foregroundColor: UIColor.ypBlack]
         )
         tf.backgroundColor = .ypBackground
@@ -71,7 +73,7 @@ final class TrackerCreationViewController: UIViewController {
     private let cancelButton: UIButton = {
         let b = UIButton(type: .system)
         b.translatesAutoresizingMaskIntoConstraints = false
-        b.setTitle("Отменить", for: .normal)
+        b.setTitle(NSLocalizedString("tracker.cancel", comment: ""), for: .normal)
         b.setTitleColor(.systemRed, for: .normal)
         b.layer.borderWidth = 1
         b.layer.borderColor = UIColor.systemRed.cgColor
@@ -82,7 +84,7 @@ final class TrackerCreationViewController: UIViewController {
     private let createButton: UIButton = {
         let b = UIButton(type: .system)
         b.translatesAutoresizingMaskIntoConstraints = false
-        b.setTitle("Создать", for: .normal)
+        b.setTitle(NSLocalizedString("tracker.create", comment: ""), for: .normal)
         b.setTitleColor(.ypBlack, for: .normal)
         b.backgroundColor = .ypGray
         b.layer.cornerRadius = 16
@@ -90,8 +92,9 @@ final class TrackerCreationViewController: UIViewController {
         return b
     }()
 
-    init(categoryStore: TrackerCategoryStore) {
+    init(categoryStore: TrackerCategoryStore, trackerToEdit: Tracker? = nil) {
         self.categoryStore = categoryStore
+        self.trackerToEdit = trackerToEdit
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -110,10 +113,20 @@ final class TrackerCreationViewController: UIViewController {
         setupKeyboardDismiss()
         tableView.dataSource = self
         tableView.delegate = self
+
+        if let tracker = trackerToEdit {
+            nameTextField.text = tracker.name
+            selectedEmoji = tracker.emoji
+            selectedColor = tracker.colorName
+            selectedSchedule = tracker.schedule
+            updateCreateButtonState()
+        }
     }
 
     private func setupNavBar() {
-        navigationItem.title = "Новая привычка"
+        navigationItem.title = trackerToEdit == nil
+            ? NSLocalizedString("tracker.new.title", comment: "")
+            : NSLocalizedString("tracker.edit.title", comment: "")
     }
 
     private func setupUI() {
@@ -191,14 +204,20 @@ final class TrackerCreationViewController: UIViewController {
     private func createTracker() {
         guard let name = nameTextField.text, !name.isEmpty,
               let emoji = selectedEmoji, let color = selectedColor else { return }
+
         let tracker = Tracker(
-            id: UUID(),
+            id: trackerToEdit?.id ?? UUID(),
             name: name,
             colorName: color,
             emoji: emoji,
             schedule: selectedSchedule
         )
-        delegate?.didCreateTracker(tracker, categoryHeader: selectedCategory ?? "Мои трекеры")
+
+        if trackerToEdit != nil {
+            delegate?.didUpdateTracker(tracker, categoryHeader: selectedCategory ?? "Мои трекеры")
+        } else {
+            delegate?.didCreateTracker(tracker, categoryHeader: selectedCategory ?? "Мои трекеры")
+        }
         dismiss(animated: true)
     }
 
@@ -226,14 +245,14 @@ extension TrackerCreationViewController: UITableViewDataSource, UITableViewDeleg
         cell.selectionStyle = .none
 
         if indexPath.row == 0 {
-            cell.textLabel?.text = "Категория"
+            cell.textLabel?.text = NSLocalizedString("tracker.category", comment: "")
             if let selectedCategory {
                 cell.detailTextLabel?.text = selectedCategory
                 cell.detailTextLabel?.textColor = .systemGray
                 cell.detailTextLabel?.font = .systemFont(ofSize: 14)
             }
         } else {
-            cell.textLabel?.text = "Расписание"
+            cell.textLabel?.text = NSLocalizedString("tracker.schedule", comment: "")
             if !selectedSchedule.isEmpty {
                 cell.detailTextLabel?.text = selectedSchedule.map { $0.shortName }.joined(separator: ", ")
                 cell.detailTextLabel?.textColor = .systemGray
@@ -318,7 +337,7 @@ extension TrackerCreationViewController: UICollectionViewDataSource, UICollectio
               ) as? SectionHeaderView else {
             return UICollectionReusableView()
         }
-        header.configure(title: indexPath.section == 0 ? "Emoji" : "Цвет")
+        header.configure(title: indexPath.section == 0 ? "Emoji" : NSLocalizedString("tracker.color", comment: ""))
         return header
     }
 }

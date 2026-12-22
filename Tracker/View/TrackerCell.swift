@@ -4,7 +4,6 @@ final class TrackerCell: UICollectionViewCell {
 
     static let id = String(describing: TrackerCell.self)
 
-    // MARK: - UI
     private let cardView: UIView = {
         let v = UIView()
         v.translatesAutoresizingMaskIntoConstraints = false
@@ -37,7 +36,7 @@ final class TrackerCell: UICollectionViewCell {
         let l = UILabel()
         l.translatesAutoresizingMaskIntoConstraints = false
         l.font = .systemFont(ofSize: 12)
-        l.textColor = .ypBlack
+        l.textColor = .black
         return l
     }()
 
@@ -50,10 +49,8 @@ final class TrackerCell: UICollectionViewCell {
         return b
     }()
 
-    // MARK: - Callback
     var onPlusTapped: (() -> Void)?
 
-    // MARK: - Init
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupUI()
@@ -68,7 +65,6 @@ final class TrackerCell: UICollectionViewCell {
         nil
     }
 
-    // MARK: - Setup
     private func setupUI() {
         contentView.addSubview(cardView)
         cardView.addSubview(emojiLabel)
@@ -104,12 +100,11 @@ final class TrackerCell: UICollectionViewCell {
         ])
     }
 
-    // MARK: - Configure
     func configure(with tracker: Tracker, isCompleted: Bool, count: Int) {
         emojiLabel.text = tracker.emoji
         nameLabel.text = tracker.name
         countLabel.text = daysText(count)
-        cardView.backgroundColor = UIColor(named: tracker.colorName) ?? .ypBlue
+        cardView.backgroundColor = UIColor(named: tracker.colorName) ?? .systemBlue
         plusButton.backgroundColor = cardView.backgroundColor
 
         let imageName = isCompleted ? "checkmark" : "plus"
@@ -121,16 +116,16 @@ final class TrackerCell: UICollectionViewCell {
         let mod100 = count % 100
 
         if mod100 >= 11 && mod100 <= 14 {
-            return "\(count) дней"
+            return String(format: NSLocalizedString("days.many", comment: ""), count)
         }
 
         switch mod10 {
         case 1:
-            return "\(count) день"
+            return String(format: NSLocalizedString("days.one", comment: ""), count)
         case 2, 3, 4:
-            return "\(count) дня"
+            return String(format: NSLocalizedString("days.few", comment: ""), count)
         default:
-            return "\(count) дней"
+            return String(format: NSLocalizedString("days.many", comment: ""), count)
         }
     }
 }

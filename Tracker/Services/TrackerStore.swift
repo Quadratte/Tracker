@@ -58,6 +58,44 @@ final class TrackerStore: NSObject {
         try saveIfNeeded()
     }
 
+    func updateTracker(_ tracker: Tracker, categoryHeader: String) throws {
+        let request: NSFetchRequest<TrackerCoreData> = TrackerCoreData.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", tracker.id as CVarArg)
+        request.fetchLimit = 1
+
+        guard let trackerCD = try context.fetch(request).first else { return }
+
+        trackerCD.name = tracker.name
+        trackerCD.colorName = tracker.colorName
+        trackerCD.emoji = tracker.emoji
+        trackerCD.schedule = try? NSKeyedArchiver.archivedData(
+            withRootObject: tracker.schedule.map { $0.rawValue },
+            requiringSecureCoding: false
+        )
+
+        if trackerCD.category?.header != categoryHeader {
+            trackerCD.category = try fetchOrCreateCategory(header: categoryHeader)
+        }
+
+        try saveIfNeeded()
+    }
+
+    func deleteTracker(id: UUID) throws {
+        let request: NSFetchRequest<TrackerCoreData> = TrackerCoreData.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", id as CVarArg)
+        request.fetchLimit = 1
+
+        guard let trackerCD = try context.fetch(request).first else { return }
+        context.delete(trackerCD)
+
+        let recordRequest: NSFetchRequest<TrackerRecordCoreData> = TrackerRecordCoreData.fetchRequest()
+        recordRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
+        let records = try context.fetch(recordRequest)
+        records.forEach { context.delete($0) }
+
+        try saveIfNeeded()
+    }
+
     private func fetchOrCreateCategory(header: String) throws -> TrackerCategoryCoreData {
         let request: NSFetchRequest<TrackerCategoryCoreData> = TrackerCategoryCoreData.fetchRequest()
         request.predicate = NSPredicate(format: "header == %@", header)
