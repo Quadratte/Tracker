@@ -28,7 +28,7 @@ final class OnboardingViewController: UIPageViewController {
         let b = UIButton(type: .system)
         b.translatesAutoresizingMaskIntoConstraints = false
         b.setTitle("Вот это технологии!", for: .normal)
-        b.setTitleColor(.white, for: .normal)
+        b.setTitleColor(.ypBlack, for: .normal)
         b.backgroundColor = .black
         b.layer.cornerRadius = 16
         b.addAction(UIAction { [weak self] _ in
@@ -64,7 +64,7 @@ final class OnboardingViewController: UIPageViewController {
 
     private func makePage(index: Int) -> UIViewController {
         let vc = UIViewController()
-        vc.view.backgroundColor = .white
+        vc.view.backgroundColor = .ypBackground
         vc.view.tag = index
 
         let imageView = UIImageView(image: UIImage(named: pages[index].imageName))

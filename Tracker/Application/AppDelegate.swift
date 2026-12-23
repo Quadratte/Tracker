@@ -1,4 +1,5 @@
 import UIKit
+import AppMetricaCore
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -6,10 +7,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     let persistenceController = PersistenceController()
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        true
+        if let configuration = AppMetricaConfiguration(apiKey: "bda88ada-1e4d-4342-a9a6-a70032fd7f11") {
+            AppMetrica.activate(with: configuration)
+        }
+        return true
     }
 
-    // MARK: UISceneSession Lifecycle
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
     }

@@ -8,8 +8,14 @@ final class PersistenceController {
         container.viewContext
     }
 
-    init(modelName: String = "Tracker") {
+    init(modelName: String = "Tracker", inMemory: Bool = false) {
         container = NSPersistentContainer(name: modelName)
+
+        if inMemory {
+            let description = NSPersistentStoreDescription()
+            description.type = NSInMemoryStoreType
+            container.persistentStoreDescriptions = [description]
+        }
 
         container.loadPersistentStores { _, error in
             if let error = error as NSError? {

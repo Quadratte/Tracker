@@ -18,6 +18,25 @@ final class CategoriesViewController: UIViewController {
         return tv
     }()
 
+    private let stubImageView: UIImageView = {
+        let iv = UIImageView()
+        iv.translatesAutoresizingMaskIntoConstraints = false
+        iv.image = .ilerror
+        iv.contentMode = .scaleAspectFit
+        return iv
+    }()
+
+    private let stubLabel: UILabel = {
+        let l = UILabel()
+        l.translatesAutoresizingMaskIntoConstraints = false
+        l.text = NSLocalizedString("category.empty", comment: "")
+        l.font = .systemFont(ofSize: 12, weight: .medium)
+        l.textColor = .ypBlack
+        l.textAlignment = .center
+        l.numberOfLines = 0
+        return l
+    }()
+
     init(store: TrackerCategoryStore) {
         self.viewModel = CategoriesViewModel(store: store)
         super.init(nibName: nil, bundle: nil)
@@ -30,19 +49,22 @@ final class CategoriesViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
-        navigationItem.title = "Категория"
+        view.backgroundColor = .ypWhite
+        navigationItem.title = NSLocalizedString("category.title", comment: "")
         setupUI()
         setupConstraints()
         tableView.dataSource = self
         tableView.delegate = self
         tableView.register(CategoryCell.self, forCellReuseIdentifier: CategoryCell.id)
         bind()
+        setupAddButton()
         viewModel.loadCategories()
     }
 
     private func setupUI() {
         view.addSubview(tableView)
+        view.addSubview(stubImageView)
+        view.addSubview(stubLabel)
     }
 
     private func setupConstraints() {
@@ -50,18 +72,54 @@ final class CategoriesViewController: UIViewController {
             tableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-            tableView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16)
+            tableView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16),
+
+            stubImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            stubImageView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            stubImageView.heightAnchor.constraint(equalToConstant: 80),
+            stubImageView.widthAnchor.constraint(equalToConstant: 80),
+
+            stubLabel.topAnchor.constraint(equalTo: stubImageView.bottomAnchor, constant: 8),
+            stubLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            stubLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
         ])
     }
 
+    private func setupAddButton() {
+        let addButton = UIBarButtonItem(
+            image: UIImage(systemName: "plus"),
+            primaryAction: UIAction { [weak self] _ in
+                self?.openCreateCategory()
+            }
+        )
+        navigationItem.rightBarButtonItem = addButton
+    }
+
     private func bind() {
-        viewModel.onCategoriesChanged = { [weak self] _ in
-            self?.tableView.reloadData()
+        viewModel.onCategoriesChanged = { [weak self] categories in
+            self?.updateUI(with: categories)
         }
         viewModel.onError = { [weak self] message in
             guard let message else { return }
             self?.showError(message)
         }
+    }
+
+    private func updateUI(with categories: [TrackerCategory]) {
+        let isEmpty = categories.isEmpty
+        tableView.isHidden = isEmpty
+        stubImageView.isHidden = !isEmpty
+        stubLabel.isHidden = !isEmpty
+        tableView.reloadData()
+    }
+
+    private func openCreateCategory() {
+        let vc = CategoryCreateViewController()
+        vc.onCreate = { [weak self] name in
+            self?.viewModel.addCategory(name)
+        }
+        let nav = UINavigationController(rootViewController: vc)
+        present(nav, animated: true)
     }
 
     private func showError(_ message: String) {

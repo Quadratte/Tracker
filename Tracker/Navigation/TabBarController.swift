@@ -21,16 +21,16 @@ final class TabBarController: UITabBarController {
 
     private func setupTabBar() {
         let trackerVC = TrackersViewController(persistence: persistence)
-        let statisticsVC = StatisticsViewController()
+        let statisticsVC = StatisticsViewController(persistence: persistence)
 
         trackerVC.tabBarItem = UITabBarItem(
-            title: "Трекеры",
+            title: NSLocalizedString("tab.trackers", comment: ""),
             image: UIImage(systemName: "record.circle"),
             tag: 0
         )
 
         statisticsVC.tabBarItem = UITabBarItem(
-            title: "Статистика",
+            title: NSLocalizedString("tab.statistics", comment: ""),
             image: UIImage(systemName: "hare"),
             tag: 1
         )
