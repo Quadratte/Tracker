@@ -43,7 +43,7 @@ final class TrackerCategoryStore: NSObject {
                 let raw: [Int]
                 if let data = tcd.schedule,
                    let decoded = try? NSKeyedUnarchiver.unarchivedObject(
-                       ofClasses: [NSArray.self, NSNumber.self], from: data
+                    ofClasses: [NSArray.self, NSNumber.self], from: data
                    ) as? [Int] {
                     raw = decoded
                 } else {
@@ -54,6 +54,17 @@ final class TrackerCategoryStore: NSObject {
             }
             return TrackerCategory(header: header, trackers: domainTrackers)
         }
+    }
+
+    private func saveIfNeeded() throws {
+        guard context.hasChanges else { return }
+        try context.save()
+    }
+
+    func addCategory(header: String) throws {
+        let category = TrackerCategoryCoreData(context: context)
+        category.header = header
+        try saveIfNeeded()
     }
 }
 

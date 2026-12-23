@@ -21,6 +21,15 @@ final class CategoriesViewModel {
         }
     }
 
+    func addCategory(_ name: String) {
+        do {
+            try store.addCategory(header: name)
+            loadCategories()
+        } catch {
+            onError?("Не удалось создать категорию")
+        }
+    }
+
     func didSelectCategory(at index: Int) -> TrackerCategory? {
         guard index < categories.count else { return nil }
         return categories[index]

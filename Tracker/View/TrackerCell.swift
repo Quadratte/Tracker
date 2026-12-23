@@ -36,7 +36,7 @@ final class TrackerCell: UICollectionViewCell {
         let l = UILabel()
         l.translatesAutoresizingMaskIntoConstraints = false
         l.font = .systemFont(ofSize: 12)
-        l.textColor = .black
+        l.textColor = .ypBlack
         return l
     }()
 

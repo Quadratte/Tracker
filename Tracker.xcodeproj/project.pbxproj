@@ -26,6 +26,7 @@
 		1019B6B530CF0B3C0069CF2E /* Tracker.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 10430F6F30CB3590003935CD /* Tracker.xcdatamodeld */; };
 		1024F4943093C23D003CC720 /* Tracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1024F4933093C23D003CC720 /* Tracker.swift */; };
 		10430F7330CB545F003935CD /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10430F7230CB545D003935CD /* PersistenceController.swift */; };
+		1046677C30DC6C31000EBE92 /* CategoryCreateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1046677B30DC6C2D000EBE92 /* CategoryCreateViewController.swift */; };
 		10744D20309F25F300ED542C /* UserDefaultsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10744D1F309F25EE00ED542C /* UserDefaultsService.swift */; };
 		107B397430BF405300D00BF2 /* SectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107B397330BF404B00D00BF2 /* SectionHeaderView.swift */; };
 		108101B5309E54E000436586 /* TrackerCreationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 108101B4309E54D400436586 /* TrackerCreationViewController.swift */; };
@@ -82,6 +83,7 @@
 		102516C730DAF3E90050EA11 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
 		10430F7030CB3590003935CD /* Tracker.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Tracker.xcdatamodel; sourceTree = "<group>"; };
 		10430F7230CB545D003935CD /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		1046677B30DC6C2D000EBE92 /* CategoryCreateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCreateViewController.swift; sourceTree = "<group>"; };
 		10744D1F309F25EE00ED542C /* UserDefaultsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsService.swift; sourceTree = "<group>"; };
 		107B397330BF404B00D00BF2 /* SectionHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeaderView.swift; sourceTree = "<group>"; };
 		108101B4309E54D400436586 /* TrackerCreationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerCreationViewController.swift; sourceTree = "<group>"; };
@@ -220,6 +222,7 @@
 			children = (
 				10F3EF6030DAFB6600CA81D8 /* FiltersViewController.swift */,
 				10F3CFA130D31D1300513EA6 /* CategoriesViewController.swift */,
+				1046677B30DC6C2D000EBE92 /* CategoryCreateViewController.swift */,
 				108101B8309E565600436586 /* OnboardingViewController.swift */,
 				108101B6309E54F800436586 /* ScheduleViewController.swift */,
 				108101B4309E54D400436586 /* TrackerCreationViewController.swift */,
@@ -416,6 +419,7 @@
 				10430F7330CB545F003935CD /* PersistenceController.swift in Sources */,
 				10A6DBC430B199290057FB25 /* EmojiCell.swift in Sources */,
 				10F3EF5D30DAFB4A00CA81D8 /* FiltersViewModel.swift in Sources */,
+				1046677C30DC6C31000EBE92 /* CategoryCreateViewController.swift in Sources */,
 				1019B6B530CF0B3C0069CF2E /* Tracker.xcdatamodeld in Sources */,
 				5AECEB12308E6B6400F08F0C /* TabBarController.swift in Sources */,
 				1019B6B230CF07560069CF2E /* TrackerCoreData+CoreDataClass.swift in Sources */,
